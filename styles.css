@@ -1,0 +1,554 @@
+/* ========================================
+   Community Book Exchange
+   Responsive Website — Week 7 Parallax
+   ======================================== */
+
+/* CSS Variables */
+:root {
+  --cream: #faf6ed;
+  --beige: #e8ddcb;
+  --green: #526b53;
+  --dark-green: #344b36;
+  --brown: #3d3028;
+  --white: #ffffff;
+  --border-color: #d4c9b7;
+  --heading-font: Georgia, serif;
+  --body-font: Arial, sans-serif;
+  --spacing: 24px;
+}
+
+/* Universal Selector */
+* {
+  box-sizing: border-box;
+}
+
+/* General Page Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--brown);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Responsive Typography */
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1.6vw, 1.375rem);
+}
+
+a {
+  color: var(--dark-green);
+}
+
+/* Responsive Images */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Header and Navigation */
+.site-header {
+  background-color: var(--beige);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-name {
+  font-family: var(--heading-font);
+  font-size: clamp(1.125rem, 2vw, 1.5625rem);
+  font-weight: bold;
+  color: var(--brown);
+  text-decoration: none;
+}
+
+/* Mobile Navigation Menu */
+.menu-toggle {
+  font-family: var(--body-font);
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: var(--dark-green);
+}
+
+.main-navigation {
+  display: none;
+  width: 100%;
+}
+
+.main-navigation.is-open {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Descendant Selector */
+nav a {
+  display: block;
+  padding: 10px 12px;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  color: var(--brown);
+  border-radius: 4px;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+/* Attribute Selector */
+nav a[aria-current="page"] {
+  font-weight: bold;
+  border-bottom: 2px solid var(--green);
+}
+
+/* User Action Pseudo-classes */
+nav a:hover,
+nav a:focus {
+  background-color: var(--cream);
+  color: var(--dark-green);
+}
+
+nav .join-button {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+nav .join-button:hover {
+  background-color: var(--dark-green);
+  color: var(--white);
+}
+
+/* Main Content Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Hero Section - Mobile First */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing);
+  background-color: var(--beige);
+  padding: 24px;
+  border-radius: 6px;
+  margin-bottom: 32px;
+}
+
+.hero-content {
+  min-width: 0;
+  animation: fade-in 700ms ease-out;
+}
+
+.hero-content p {
+  max-width: 460px;
+  margin-bottom: var(--spacing);
+}
+
+/* Week 7: Clip the moving image without changing the hero grid. */
+.hero-image-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Extra image height keeps the frame covered during scrolling. */
+.hero-image-frame.is-parallax-active .hero-image {
+  height: 130%;
+  top: -15%;
+}
+
+/* Primary Button and Transition */
+.button {
+  display: inline-block;
+  background-color: var(--green);
+  color: var(--white);
+  padding: 12px 24px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  transition:
+    background-color 250ms ease,
+    transform 250ms ease-out;
+}
+
+.button:hover {
+  background-color: var(--dark-green);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* Featured Books - Single Column on Mobile */
+.featured {
+  margin-bottom: 32px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing);
+}
+
+.book-card {
+  min-width: 0;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(61, 48, 40, 0.08);
+  transition:
+    transform 250ms ease-out,
+    box-shadow 250ms ease-out;
+}
+
+/* Card Transform and Transition */
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(61, 48, 40, 0.15);
+}
+
+.book-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background-color: var(--beige);
+  padding: 16px;
+}
+
+.book-info {
+  padding: 20px;
+}
+
+.book-info h3 {
+  margin-bottom: 8px;
+}
+
+.author {
+  color: var(--dark-green);
+  font-style: italic;
+}
+
+/* Adjacent Sibling Selector */
+h3 + p {
+  margin-top: 0;
+}
+
+/* Structural Pseudo-class */
+.book-info p:last-child {
+  margin-bottom: 0;
+}
+
+/* Collections and Hidden Gems */
+.discovery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing);
+}
+
+.discovery-card {
+  padding: var(--spacing);
+  background-color: var(--beige);
+  border-left: 4px solid var(--green);
+  border-radius: 4px;
+  transition: background-color 250ms ease;
+}
+
+.discovery-card:hover {
+  background-color: #ded1bd;
+}
+
+.discovery-card h2 {
+  margin-bottom: 12px;
+}
+
+.discovery-card a {
+  font-weight: bold;
+}
+
+.discovery-card a:hover {
+  color: var(--brown);
+}
+
+/* Target Pseudo-class */
+section:target {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
+
+/* Keyboard Accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--dark-green);
+  outline-offset: 4px;
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--white);
+}
+
+/* Selection Pseudo-element */
+::selection {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--dark-green);
+  color: var(--white);
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.site-footer p {
+  margin: 8px 0;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.footer-links li {
+  padding: 0 8px;
+}
+
+.footer-links a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  font-size: 0.8125rem;
+}
+
+/* Keyframe Animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   TABLET LAYOUT - 600px and above
+   ======================================== */
+
+@media screen and (min-width: 600px) {
+  .header-container {
+    padding: 20px 24px;
+  }
+
+  .container {
+    padding: 24px;
+  }
+
+  .hero {
+    padding: 32px;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-image-frame {
+    aspect-ratio: 2 / 1;
+  }
+
+  .featured,
+  .hero {
+    margin-bottom: 40px;
+  }
+}
+
+/* ========================================
+   DESKTOP LAYOUT - 992px and above
+   ======================================== */
+
+@media screen and (min-width: 992px) {
+  .header-container {
+    padding: 20px 32px;
+    flex-wrap: nowrap;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-navigation {
+    display: block;
+    width: auto;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  nav a {
+    padding: 8px 10px;
+    font-size: 0.875rem;
+  }
+
+  .container {
+    padding: 32px;
+  }
+
+  .hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .hero-image-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .book-card img {
+    height: 280px;
+  }
+
+  .discovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-links li:not(:last-child) {
+    border-right: 1px solid var(--white);
+  }
+}
+
+/* Large Desktop Screens */
+@media screen and (min-width: 1200px) {
+  .hero {
+    padding: 36px;
+  }
+
+  .book-card img {
+    height: 300px;
+  }
+
+  .nav-list {
+    gap: 8px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-image-frame.is-parallax-active .hero-image {
+    height: 100%;
+    top: 0 !important;
+  }
+
+  .book-card:hover,
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  padding: 12px 20px;
+  background-color: var(--dark-green);
+  color: var(--white);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 8px;
+}

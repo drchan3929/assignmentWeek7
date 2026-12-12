@@ -1,0 +1,11 @@
+David Chan
+Week 7: JavaScript Parallax Effect
+Community Book Exchange
+
+For this assignment, I chose the native JavaScript scroll event method demonstrated in Video 3. I wanted to create an effect without an external library and practice connecting a browser event to a CSS property. I applied the effect to the library photograph in the hero section of my Community Book Exchange website.
+
+The parallax function reads the vertical scroll position using window.scrollY and updates the image’s top property. A multiplier of 0.15 makes the photograph move more slowly than the surrounding content. Because the photograph is inside a scrolling image frame rather than a fixed page background, I adjusted the direction of the offset to achieve the desired movement.
+
+One design challenge was keeping the photograph inside its frame at different screen sizes without exposing empty space. I addressed this by giving the image extra height, limiting the offset, and preserving the existing responsive aspect ratios. I also included a reduced-motion option to respect accessibility preferences.
+
+The subtle movement supports the warm, welcoming library theme and adds visual depth without distracting visitors from the featured books.

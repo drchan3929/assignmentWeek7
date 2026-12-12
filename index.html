@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover books, explore personal collections, and connect with fellow readers at Community Book Exchange."
+    />
+    <title>Community Book Exchange | Discover. Collect. Share.</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="parallax.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Accessibility Skip Link -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Header and Navigation -->
+    <header class="site-header">
+      <div class="header-container">
+        <a class="site-name" href="#">Community Book Exchange</a>
+
+        <!-- Mobile Navigation Button -->
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-navigation"
+        >
+          <span aria-hidden="true">&#9776;</span> Menu
+        </button>
+
+        <nav
+          id="main-navigation"
+          class="main-navigation"
+          aria-label="Main navigation"
+        >
+          <ul class="nav-list">
+            <li><a href="#featured" aria-current="page">Discover</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#">Exchange</a></li>
+            <li><a href="#hidden-gems">Hidden Gems</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a class="join-button" href="#">Join</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Discover. Collect. Share.</h1>
+          <p>
+            Discover new books, explore personal collections, and connect with
+            fellow readers.
+          </p>
+          <a class="button" href="#featured">Explore Books</a>
+        </div>
+
+        <!-- Week 7: Keep the moving photo inside a responsive frame. -->
+        <div class="hero-image-frame">
+          <img
+            class="hero-image"
+            src="images/library.jpg"
+            srcset="
+              images/library-small.jpg   480w,
+              images/library-medium.jpg  768w,
+              images/library.jpg        1376w
+            "
+            sizes="
+      (min-width: 1280px) 556px,
+      (min-width: 992px) 42vw,
+      (min-width: 600px) 85vw,
+      85vw
+    "
+            alt="A warm reading room with wooden bookshelves, an armchair, and a reading lamp"
+          />
+        </div>
+      </section>
+
+      <!-- Featured Books Section -->
+      <section id="featured" class="featured">
+        <h2>Featured Books</h2>
+
+        <div class="book-grid">
+          <!-- Featured Book 1 -->
+          <article class="book-card">
+            <img
+              src="images/book1.png"
+              alt="Cover of An Introduction to Quantum Field Theory"
+              loading="lazy"
+            />
+            <div class="book-info">
+              <h3>An Introduction to Quantum Field Theory</h3>
+              <p class="author">Michael E. Peskin and Daniel V. Schroeder</p>
+              <p>
+                A graduate-level exploration of quantum fields, particle
+                interactions, and the fundamental principles of modern particle
+                physics.
+              </p>
+            </div>
+          </article>
+
+          <!-- Featured Book 2 -->
+          <article class="book-card">
+            <img
+              src="images/book2.png"
+              alt="Cover of An Introduction to Statistical Learning with Applications in Python"
+              loading="lazy"
+            />
+            <div class="book-info">
+              <h3>
+                An Introduction to Statistical Learning with Applications in
+                Python
+              </h3>
+              <p class="author">
+                Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani,
+                and Jonathan Taylor
+              </p>
+              <p>
+                An accessible and practical introduction to statistical
+                modeling, machine learning, and data analysis using Python.
+              </p>
+            </div>
+          </article>
+
+          <!-- Featured Book 3 -->
+          <article class="book-card">
+            <img
+              src="images/book3.png"
+              alt="Decorative gold peacock cover of Pride and Prejudice"
+              loading="lazy"
+            />
+            <div class="book-info">
+              <h3>Pride and Prejudice</h3>
+              <p class="author">Jane Austen</p>
+              <p>
+                A timeless literary classic exploring love, social expectations,
+                personal growth, and the complexities of first impressions.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Additional Reading and Collection Resources -->
+      <aside class="discovery-grid" aria-label="More ways to discover books">
+        <section id="collections" class="discovery-card">
+          <h2>Collections</h2>
+          <p>Explore personal libraries and unique book collections.</p>
+          <a href="#">Explore Collections</a>
+        </section>
+
+        <section id="hidden-gems" class="discovery-card">
+          <h2>Hidden Gems</h2>
+          <p>Discover overlooked books and forgotten stories.</p>
+          <a href="#">Discover Hidden Gems</a>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>Community Book Exchange</p>
+
+      <ul class="footer-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Community Guidelines</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <p class="copyright">&copy; 2026 Community Book Exchange</p>
+    </footer>
+
+    <!-- Responsive Navigation Script -->
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navigation = document.querySelector(".main-navigation");
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = navigation.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+      });
+
+      navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navigation.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+  </body>
+</html>
